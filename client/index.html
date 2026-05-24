@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore - Responsive Travel UI</title>
+  
+  <link rel="stylesheet" href="index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<button class="menu-btn" id="menuBtn">☰</button>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeBtn">×</button>
+    <h2>Travel</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">About</a></li>
+        <!-- This link now scrolls to the contact section -->
+        <li><a href="#contact-section">Contact</a></li>
+    </ul>
+</div>
+
+  <header>
+    <div class="navbar">
+      <div class="nav-left">
+        <a>Explore</a>
+      </div>
+      <div class="nav-right" id="navLinks">
+        <a href="#">Home</a>
+        <!-- This link scrolls to the contact section -->
+        <a href="#contact-section">Contact</a>
+        <a href="#">About Us</a>
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="main-pic">
+      <div class="hero-left">
+        <h1 class="h1h">
+          Discover amazing <br>
+          places with us
+        </h1>
+        <p class="hero-text">
+          Experience unforgettable adventures, breathtaking landscapes,
+          and beautiful destinations with our modern travel experiences.
+        </p>
+        <button class="button1">Learn More</button>
+      </div>
+    </section>
+
+    <!-- 
+      SERVICES SECTION — NOW POWERED BY YOUR MONGODB API
+      Notice: the cards are no longer hardcoded here.
+      The div#services-grid is EMPTY in the HTML.
+      JavaScript will fetch data from your backend and fill it in dynamically.
+      This is the key difference between a static site and a full-stack app.
+    -->
+    <section class="services">
+      <h2 class="h2h">Our Services</h2>
+
+      <!-- Loading state — shown while data is being fetched -->
+      <p id="services-loading" class="loading-text">Loading destinations...</p>
+
+      <!-- Error state — shown if API call fails -->
+      <p id="services-error" class="error-text hidden">Could not load destinations. Make sure the backend server is running.</p>
+
+      <!-- This grid will be filled by JavaScript using API data -->
+      <div class="part3" id="services-grid"></div>
+    </section>
+
+    <!-- 
+      CONTACT SECTION — NEW FEATURE POWERED BY YOUR MONGODB API
+      When a user submits this form, the data is sent to POST /api/contact
+      and saved in your MongoDB database.
+    -->
+    <section class="contact-section" id="contact-section">
+      <h2 class="h2h">Contact Us</h2>
+      <p class="contact-subtitle">Have a question or want to book a trip? We'd love to hear from you.</p>
+
+      <div class="contact-form-wrapper">
+        <!-- This message box shows success or error after form submission -->
+        <div id="form-message" class="form-message hidden"></div>
+
+        <input type="text" id="contactName" placeholder="Your Name" />
+        <input type="email" id="contactEmail" placeholder="Your Email" />
+        <textarea id="contactMessage" placeholder="Your Message" rows="5"></textarea>
+        <button class="button1" id="submitContact">Send Message</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h2 class="h3h">Photo Gallery</h2>
+    <div class="foot">
+      <div class="img1"></div>
+      <div class="img2"></div>
+      <div class="img3"></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Explore Travel UI • Full Stack Project</p>
+    </div>
+  </footer>
+
+ <script src="index.js"></script>
+ 
+</body>
+</html>
