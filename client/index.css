@@ -1,521 +1,195 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================================
+   EXPLORE TRAVEL — Custom CSS on top of Bootstrap 5
+   Color scheme: primary green #059669, accent red #ef4444
+   Font: Poppins (Google Fonts)
+============================================================ */
+
+/* ---- Global ---- */
+:root {
+  --bs-primary: #059669;
+  --bs-primary-rgb: 5, 150, 105;
+  --travel-green: #059669;
+  --travel-green-dark: #047857;
+  --travel-red: #ef4444;
+  --travel-red-dark: #dc2626;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Poppins', sans-serif;
-  background-color: #f8fafc;
   color: #1e293b;
   overflow-x: hidden;
 }
 
-img {
-  max-width: 100%;
-  display: block;
+/* ---- Bootstrap primary color overrides ---- */
+.bg-primary          { background-color: var(--travel-green) !important; }
+.text-primary        { color: var(--travel-green) !important; }
+
+.btn-primary {
+  background-color: var(--travel-green) !important;
+  border-color: var(--travel-green) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--travel-green-dark) !important;
+  border-color: var(--travel-green-dark) !important;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
+.btn-outline-primary {
+  color: var(--travel-green) !important;
+  border-color: var(--travel-green) !important;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--travel-green) !important;
+  color: #fff !important;
 }
 
-
-/* ===================== NAVBAR ===================== */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+.spinner-border.text-primary {
+  border-color: var(--travel-green);
+  border-right-color: transparent;
 }
 
-.navbar {
-  height: 75px;
-  width: 100%;
-  background-color: #059669;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2rem;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+/* Form focus ring — green */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--travel-green);
+  box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.2);
 }
 
-.nav-left {
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  font-weight: 500;
-}
-
-.nav-right a {
-  transition: 0.3s ease;
-}
-
-.nav-right a:hover {
-  opacity: 0.8;
-}
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-}
-
-.menu-toggle span {
-  width: 28px;
-  height: 3px;
-  background-color: white;
-  border-radius: 10px;
-}
-
-
-/* ===================== HERO ===================== */
-
-.main-pic {
-  width: 100%;
-  min-height: calc(100vh - 75px);
-  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("div-1.jpg");
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
-}
-
-.hero-left {
-  max-width: 700px;
-  padding: 4rem 6%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.h1h {
-  color: white;
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  font-weight: 700;
-}
-
-.hero-text {
-  color: rgba(255,255,255,0.9);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-  max-width: 550px;
-}
-
-.button1 {
-  background-color: #ef4444;
-  color: white;
-  width: 150px;
-  height: 55px;
-  font-size: 1rem;
+/* ---- Accent button (coral red CTAs) ---- */
+.btn-accent {
+  background-color: var(--travel-red);
+  color: #fff;
   border: none;
-  border-radius: 40px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s ease;
-  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.28);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-
-.button1:hover {
-  transform: translateY(-3px);
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--travel-red-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(239, 68, 68, 0.35);
 }
-
-.button1:disabled {
+.btn-accent:active {
+  transform: translateY(0);
+}
+.btn-accent:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
 }
 
+/* ---- Navbar ---- */
+nav.bg-primary { background-color: var(--travel-green) !important; }
 
-/* ===================== FLOATING SIDEBAR ===================== */
+.navbar-brand { letter-spacing: 0.5px; }
 
-/* Hidden on desktop — only appears on mobile screens */
-.menu-btn {
-  display: none;
-  position: fixed;
-  top: 18px;
-  left: 20px;
-  z-index: 1100;
-  background: #111827;
-  color: white;
-  border: none;
-  padding: 10px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 20px;
-}
-
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: -270px;
-  width: 250px;
-  height: 100vh;
-  background: #111827;
-  color: white;
-  padding: 20px;
-  transition: 0.3s ease;
-  z-index: 1050;
-  padding-top: 60px;
-}
-
-.sidebar.active {
-  left: 0;
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 30px;
-  cursor: pointer;
-  position: absolute;
-  right: 15px;
-  top: 10px;
-}
-
-.sidebar h2 {
-  margin-bottom: 40px;
-  text-align: center;
-  font-size: 1.5rem;
-}
-
-.sidebar ul {
-  list-style: none;
-}
-
-.sidebar ul li {
-  margin: 20px 0;
-}
-
-.sidebar ul li a {
+/* ---- Offcanvas nav links ---- */
+.offcanvas-nav-link {
+  display: flex;
+  align-items: center;
+  color: rgba(255,255,255,0.85);
   text-decoration: none;
-  color: white;
-  font-size: 18px;
-  transition: 0.3s;
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 6px 0;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.offcanvas-nav-link:hover {
+  color: #34d399;
+  padding-left: 8px;
 }
 
-.sidebar ul li a:hover {
-  color: #38bdf8;
-  padding-left: 5px;
+/* ---- Hero ---- */
+.hero-section {
+  min-height: calc(100vh - 62px);
+  background-image:
+    linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.42)),
+    url("div-1.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 0;
 }
 
-.overlay {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
-  top: 0;
-  left: 0;
-  display: none;
-  z-index: 1000;
+.hero-lead {
+  max-width: 540px;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.88);
 }
 
-.overlay.active {
-  display: block;
-}
-
-
-/* ===================== SERVICES ===================== */
-
-.services {
-  padding: 5rem 6%;
-}
-
-.h2h {
-  text-align: center;
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
+/* ---- Section titles ---- */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
   color: #0f172a;
 }
 
-.loading-text {
-  text-align: center;
-  color: #64748b;
-  font-size: 1rem;
-  margin-bottom: 2rem;
-}
-
-.error-text {
-  text-align: center;
-  color: #ef4444;
-  font-size: 1rem;
-  background: #fef2f2;
-  padding: 1rem;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.part3 {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
+/* ---- Destination cards ---- */
 .destination-card {
-  background-color: white;
-  border-radius: 24px;
-  padding: 1.5rem;
-  text-align: center;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-  transition: 0.3s ease;
+  border-radius: 20px !important;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .destination-card:hover {
   transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.12) !important;
 }
-
-.destination-card .card-image {
-  width: 100%;
-  height: 240px;
-  border-radius: 18px;
+.destination-card .card-img-div {
+  height: 230px;
   background-size: cover;
   background-position: center;
 }
 
-.destination-card .button2 {
-  width: 120px;
-  height: 42px;
-  background-color: #ef4444;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  margin: 1rem 0;
-  font-weight: 600;
-  cursor: pointer;
+/* Badge on cards uses primary green */
+.destination-card .badge.bg-primary {
+  background-color: var(--travel-green) !important;
+  letter-spacing: 0.5px;
+  font-size: 0.7rem;
 }
 
-.destination-card p {
-  color: #64748b;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
+/* ---- Footer / Gallery ---- */
+.footer-section { background-color: var(--travel-red); }
 
-.button2 {
-  width: 120px;
-  height: 42px;
-  background-color: #ef4444;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  margin: 1rem 0;
-  font-weight: 600;
-}
-
-
-/* ===================== CONTACT SECTION ===================== */
-
-.contact-section {
-  padding: 5rem 6%;
-  background: #f1f5f9;
-}
-
-.contact-subtitle {
-  text-align: center;
-  color: #64748b;
-  font-size: 1rem;
-  margin-top: -2rem;
-  margin-bottom: 2.5rem;
-}
-
-.contact-form-wrapper {
-  max-width: 550px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.contact-form-wrapper input,
-.contact-form-wrapper textarea {
-  padding: 14px 18px;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-family: 'Poppins', sans-serif;
-  outline: none;
-  background: white;
-  transition: border-color 0.3s ease;
-  color: #1e293b;
-}
-
-.contact-form-wrapper input:focus,
-.contact-form-wrapper textarea:focus {
-  border-color: #059669;
-}
-
-.contact-form-wrapper textarea {
-  resize: vertical;
-  min-height: 130px;
-}
-
-.form-message {
-  padding: 14px 18px;
-  border-radius: 12px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-align: center;
-}
-
-.form-message.success {
-  background: #d1fae5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
-}
-
-.form-message.error {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-.contact-form-wrapper .button1 {
-  width: 100%;
-  height: 52px;
-  font-size: 1rem;
-}
-
-
-/* ===================== FOOTER ===================== */
-
-footer {
-  background-color: #ef4444;
-  padding: 5rem 6%;
-}
-
-.h3h {
-  text-align: center;
-  color: white;
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-}
-
-.foot {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.img1, .img2, .img3 {
-  height: 320px;
-  border-radius: 20px;
+.gallery-img {
+  height: 300px;
   background-size: cover;
   background-position: center;
-  transition: 0.3s ease;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.gallery-img:hover { transform: scale(1.03); }
+.gallery-img-1 { background-image: url("img1.jpg"); }
+.gallery-img-2 { background-image: url("img2.jpg"); }
+.gallery-img-3 { background-image: url("img3.jpg"); }
+
+/* ---- Entrance animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0);    }
 }
 
-.img1:hover, .img2:hover, .img3:hover {
-  transform: scale(1.02);
+.hero-text-anim {
+  animation: fadeInUp 0.75s ease both;
+}
+.hero-text-anim-delay {
+  animation: fadeInUp 0.75s ease 0.25s both;
 }
 
-.img1 { background-image: url("img1.jpg"); }
-.img2 { background-image: url("img2.jpg"); }
-.img3 { background-image: url("img3.jpg"); }
-
-.footer-bottom {
-  text-align: center;
-  color: white;
-  margin-top: 3rem;
-  opacity: 0.9;
+/* Cards stagger in as they enter the viewport */
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-reveal {
+  animation: cardReveal 0.5s ease both;
 }
 
-
-/* ===================== RESPONSIVE ===================== */
-
-@media (max-width: 1024px) {
-  .part3, .foot {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-
-  /* Show hamburger button only on mobile */
-  .menu-btn {
-    display: block;
-  }
-
-  .main-pic {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-left {
-    padding: 3rem 8%;
-    text-align: center;
-    align-items: center;
-  }
-
-  .navbar {
-    padding: 0 1.2rem;
-  }
-
-  .nav-right {
-    position: absolute;
-    top: 75px;
-    right: 20px;
-    width: 220px;
-    background-color: #059669;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.5rem;
-    border-radius: 16px;
-    display: none;
-  }
-
-  .nav-right.active {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: flex;
-  }
-
-  .part3, .foot {
-    grid-template-columns: 1fr;
-  }
-
-  .h2h, .h3h {
-    font-size: 2rem;
-  }
-
-  .sidebar {
-    width: 230px;
-  }
-}
-
-@media (max-width: 480px) {
-  .sidebar {
-    width: 200px;
-  }
-
-  .sidebar ul li a {
-    font-size: 16px;
-  }
-
-  .menu-btn {
-    font-size: 18px;
-    padding: 8px 12px;
-  }
-}
+/* Stagger delay helpers (applied by JS) */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.15s; }
+.delay-3 { animation-delay: 0.25s; }
+.delay-4 { animation-delay: 0.35s; }
+.delay-5 { animation-delay: 0.45s; }
+.delay-6 { animation-delay: 0.55s; }

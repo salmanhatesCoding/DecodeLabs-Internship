@@ -1,0 +1,86 @@
+/* ============================================================
+   EXPLORE ADMIN — Custom CSS on top of Bootstrap 5
+   Mirrors the same green/red theme as the public site
+============================================================ */
+
+:root {
+  --travel-green:      #059669;
+  --travel-green-dark: #047857;
+  --travel-red:        #ef4444;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #1e293b;
+}
+
+/* ---- Bootstrap primary overrides ---- */
+.bg-primary          { background-color: var(--travel-green) !important; }
+.text-primary        { color: var(--travel-green) !important; }
+
+.btn-primary {
+  background-color: var(--travel-green) !important;
+  border-color: var(--travel-green) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--travel-green-dark) !important;
+  border-color: var(--travel-green-dark) !important;
+}
+
+.btn-outline-primary {
+  color: var(--travel-green) !important;
+  border-color: var(--travel-green) !important;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--travel-green) !important;
+  color: #fff !important;
+}
+
+.spinner-border.text-primary {
+  border-color: var(--travel-green);
+  border-right-color: transparent;
+}
+
+/* Form focus */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--travel-green);
+  box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.18);
+}
+
+/* Badge in table rows */
+.badge.bg-primary {
+  background-color: var(--travel-green) !important;
+  font-size: 0.7rem;
+  letter-spacing: 0.4px;
+}
+
+/* ---- Admin cards ---- */
+.admin-card {
+  border-radius: 16px !important;
+}
+
+/* ---- Table ---- */
+.table th,
+.table td {
+  font-size: 0.87rem;
+}
+.table > :not(caption) > * > * {
+  padding: 0.85rem 1rem;
+}
+
+/* ---- Toast colors ---- */
+.toast.toast-success {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+.toast.toast-error {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+/* ---- Modal header nav.bg-primary fallthrough ---- */
+nav.bg-primary { background-color: var(--travel-green) !important; }
