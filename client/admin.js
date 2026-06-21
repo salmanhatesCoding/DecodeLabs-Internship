@@ -283,5 +283,76 @@ document.getElementById('saveEditBtn').addEventListener('click', async () => {
 });
 
 
-// Load table on page open
+// =============================================
+// READ MESSAGES — Load all contact submissions
+// Calls: GET /api/contact/messages
+// Read-only view — no backend DELETE exists for messages.
+// =============================================
+const loadMessages = async () => {
+  const loadingEl      = document.getElementById('messagesLoading');
+  const messagesWrapper = document.getElementById('messagesWrapper');
+  const tbody          = document.getElementById('messagesBody');
+
+  // Reset to loading state
+  loadingEl.innerHTML = `
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted small">Loading messages from MongoDB...</p>
+  `;
+  loadingEl.classList.remove('d-none');
+  messagesWrapper.classList.add('d-none');
+
+  try {
+    const res    = await fetch('http://localhost:3000/api/contact/messages');
+    const result = await res.json();
+
+    loadingEl.classList.add('d-none');
+
+    if (result.success && result.data.length > 0) {
+      messagesWrapper.classList.remove('d-none');
+      tbody.innerHTML = '';
+
+      result.data.forEach((msg, index) => {
+        const submitted = new Date(msg.createdAt).toLocaleString('en-US', {
+          year:   'numeric',
+          month:  'short',
+          day:    'numeric',
+          hour:   '2-digit',
+          minute: '2-digit'
+        });
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="text-muted">${index + 1}</td>
+          <td><strong>${msg.name}</strong></td>
+          <td><a href="mailto:${msg.email}" class="text-primary">${msg.email}</a></td>
+          <td class="text-muted" style="max-width:320px;white-space:pre-wrap">${msg.message}</td>
+          <td class="text-muted small text-nowrap">${submitted}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+    } else {
+      loadingEl.classList.remove('d-none');
+      loadingEl.innerHTML =
+        '<p class="text-muted text-center py-3">No messages yet. Submissions from the contact form will appear here.</p>';
+    }
+
+  } catch (err) {
+    loadingEl.classList.remove('d-none');
+    loadingEl.innerHTML = `
+      <div class="alert alert-danger small">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Could not load messages. Make sure the backend is running:
+        <code>node server.js</code>
+      </div>
+    `;
+    console.error('Messages load error:', err);
+  }
+};
+
+
+// Load both tables on page open
 loadDestinations();
+loadMessages();
